@@ -1,0 +1,39 @@
+[package]
+name = "libvtium"
+description = "vtium's terminal engine and renderer, for other programs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/vtium/libvtium"
+authors = ["Aaron Bockelie"]
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+# With no feature: the engine alone, which reads what a program writes and
+# keeps the screen.
+default = []
+# Text that runs from right to left.
+bidi = ["vtium-term/bidi", "vtium-render?/bidi"]
+# sixel, kitty graphics and iTerm2 pictures.
+images = ["dep:vtium-image", "vtium-term/images", "vtium-render?/images"]
+# The fonts and the renderer, which draw a screen into memory.
+render = ["dep:vtium-font", "dep:vtium-render"]
+
+# The code lives in vtium's repository until this interface has settled.
+# These four name one release of it, and always the same one.
+[dependencies]
+vtium-term = { git = "https://github.com/vtium/vtium", tag = "v0.1.0-alpha.18" }
+vtium-image = { git = "https://github.com/vtium/vtium", tag = "v0.1.0-alpha.18", optional = true }
+vtium-font = { git = "https://github.com/vtium/vtium", tag = "v0.1.0-alpha.18", optional = true }
+vtium-render = { git = "https://github.com/vtium/vtium", tag = "v0.1.0-alpha.18", optional = true }
+
+[[example]]
+name = "picture"
+required-features = ["render"]
+
+[package.metadata.docs.rs]
+all-features = true
